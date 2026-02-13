@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Brenda ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:#0b0b15;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:'Poppins', sans-serif;
+    color:white;
+    overflow:hidden;
+}
+
+/* Título */
+h2{
+    margin-bottom:60px;
+    opacity:0.8;
+    position: relative;
+    top: -20px;
+}
+
+/* Contenedor */
+#container{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+/* Sobre */
+.envelope{
+    width:220px;
+    height:140px;
+    background:#ff4d88;
+    position:relative;
+    cursor:pointer;
+    transition:0.6s;
+    border-radius:5px;
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:110px solid transparent;
+    border-right:110px solid transparent;
+    border-bottom:70px solid #ff80aa;
+    top:-70px;
+    transition:0.6s;
+}
+
+.open .envelope:before{
+    transform:rotateX(180deg);
+    transform-origin:top;
+}
+
+/* Carta */
+.letter{
+    position:absolute;
+    width:280px;
+    background:white;
+    color:#333;
+    padding:25px;
+    box-sizing:border-box;
+    border-radius:10px;
+    top:10px;
+    opacity:0;
+    transform:translateY(20px);
+    transition:0.8s;
+    text-align:center;
+}
+
+.open .letter{
+    opacity:1;
+    transform:translateY(-160px);
+}
+
+/* Nombre grande */
+.name{
+    font-family:'Great Vibes', cursive;
+    font-size:48px;
+    color:#ff4d88;
+    margin-bottom:15px;
+}
+
+/* Texto */
+#text{
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* Botón */
+button{
+    margin-top:20px;
+    padding:8px 18px;
+    border:none;
+    background:#ff4d88;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff2e73;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Tienes un mensaje especial 💌</h2>
+
+<div id="container">
+    <div class="envelope"></div>
+
+    <div class="letter">
+        <div class="name">Brenda ❤️</div>
+        <div id="text"></div>
+        <button onclick="mostrarFinal()">Siempre contigo</button>
+    </div>
+</div>
+
+<!-- Música -->
+<audio id="music" src="perfect.mp3"></audio>
+
+<script>
+const container = document.getElementById("container");
+const textElement = document.getElementById("text");
+const music = document.getElementById("music");
+
+const message = "Hoy solo quiero recordarte lo importante que eres para mí. Gracias por existir, por sonreír, por acompañarme incluso en la distancia. Eres mi lugar favorito en el mundo. Te quiero mucho.";
+
+let index = 0;
+let opened = false;
+
+container.addEventListener("click", () => {
+    if(!opened){
+        container.classList.add("open");
+        typeWriter();
+        music.play();
+        opened = true;
+    }
+});
+
+function typeWriter(){
+    if(index < message.length){
+        textElement.innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+function mostrarFinal(){
+    alert("Feliz San Valentín, Brenda ❤️");
+}
+</script>
+
+</body>
+</html>
+
